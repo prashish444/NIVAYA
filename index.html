@@ -1,97 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NIVAYA | Luxury Fashion</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIVAYA | Beyond the Ordinary</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f4f0e8;color:#171714;font-family:'DM Sans',sans-serif}
+button,a,select,input,textarea{font:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+header{background:#11110f;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:'Playfair Display',serif;font-size:30px;letter-spacing:4px}
+.logo span{color:#c5a46d}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:11px;letter-spacing:1px;text-transform:uppercase}
+nav a:hover{color:#c5a46d}
+.page{display:none;min-height:65vh}
+.page.active{display:block}
+.hero{min-height:570px;background:linear-gradient(110deg,#11110f,#343027);color:white;padding:100px 9%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.eyebrow{color:#c5a46d;letter-spacing:4px;font-size:11px;font-weight:bold;margin-bottom:22px}
+.hero h1{font:600 clamp(48px,8vw,90px)/1.08 'Playfair Display',serif;margin-bottom:22px}
+.hero h1 span{color:#c5a46d}
+.hero p:not(.eyebrow){color:#ddd;margin-bottom:28px}
+.btn{background:#c5a46d;color:#171714;border:1px solid #c5a46d;padding:15px 25px;font-size:11px;letter-spacing:1.5px;font-weight:bold}
+.btn:hover{background:transparent;color:#c5a46d}
+.intro{text-align:center;padding:85px 20px}
+.intro h2{font:600 clamp(30px,5vw,48px) 'Playfair Display',serif;margin-bottom:18px}
+.intro p{color:#777;margin-bottom:25px}
+.section{padding:75px 6%}
+.heading{text-align:center;margin-bottom:45px}
+.heading h1{font:600 clamp(34px,5vw,55px) 'Playfair Display',serif}
+.heading p{color:#777;margin-top:12px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1200px;margin:auto}
+.card{background:white;border:1px solid #e8e1d6}
+.photo{height:350px;background:#eeeae3;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:contain}
+.tag{position:absolute;top:15px;left:15px;background:#171714;color:#c5a46d;padding:8px 11px;font-size:9px;letter-spacing:1px}
+.info{padding:22px}
+.info h3{font:600 23px 'Playfair Display',serif;margin-bottom:8px}
+.price{font-weight:bold;margin-bottom:18px}
+label{display:block;font-size:11px;font-weight:bold;margin:13px 0 7px;letter-spacing:1px}
+select,input,textarea{width:100%;padding:12px;border:1px solid #d8d0c3;background:#f8f6f1;color:#171714}
+.add{width:100%;margin-top:18px}
+.about{text-align:center;max-width:800px;margin:auto;padding:100px 25px}
+.about h1{font:600 clamp(35px,6vw,60px) 'Playfair Display',serif;margin-bottom:25px}
+.about p{line-height:1.9;color:#777;margin:20px 0}
+.cart-wrap{max-width:800px;margin:auto}
+.cart-item{background:white;padding:20px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.cart-item p{font-size:13px;color:#777;margin-top:6px}
+.remove{background:transparent;border:1px solid #9b4438;color:#9b4438;padding:9px}
+.empty{text-align:center;padding:35px;color:#777}
+.total{text-align:center;margin:35px;font:600 27px 'Playfair Display',serif}
+.checkout{max-width:550px;margin:auto;background:white;padding:25px}
+.checkout textarea{min-height:90px}
+.checkout .btn{width:100%;margin-top:20px}
+.contact{max-width:600px;margin:auto;background:white;text-align:center;padding:35px}
+.contact h3{font:600 22px 'Playfair Display',serif;margin:25px 0 12px}
+.contact p{margin:12px;color:#777}
+.contact a:hover{color:#b38e53}
+footer{background:#11110f;color:white;text-align:center;padding:42px 15px}
+footer .logo{color:#c5a46d}
+footer p{font-size:10px;letter-spacing:2px;color:#aaa;margin-top:12px}
+@media(max-width:800px){.products{grid-template-columns:repeat(2,1fr)}header{justify-content:center}nav{justify-content:center}}
+@media(max-width:550px){.products{grid-template-columns:1fr}.hero{min-height:470px;padding:65px 7%}.photo{height:360px}nav{gap:13px}nav a{font-size:10px}.section{padding:55px 5%}}
+</style>
 </head>
 
 <body>
+<header>
+<a class="logo" href="#" data-page="home">NIVAYA<span>.</span></a>
+<nav>
+<a href="#" data-page="home">Home</a>
+<a href="#" data-page="shop">Shop</a>
+<a href="#" data-page="new">New Arrivals</a>
+<a href="#" data-page="about">About</a>
+<a href="#" data-page="cart">Cart (<span id="count">0</span>)</a>
+<a href="#" data-page="contact">Contact</a>
+</nav>
+</header>
 
-  <header>
-    <h1>NIVAYA</h1>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#collection">Collection</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <section class="hero" id="home">
-    <p>THE ART OF EVERYDAY LUXURY</p>
-    <h2>BEYOND THE<br>ORDINARY.</h2>
-    <p>Timeless fashion. Effortless identity.</p>
-    <a href="#collection" class="btn">EXPLORE COLLECTION</a>
-  </section>
-
-  <section class="collection" id="collection">
-    <p>DISCOVER NIVAYA</p>
-    <h2>OUR COLLECTION</
-      <div class="products">
-
-  <div class="products">
-
-  <!-- Essential Tees -->
-  <div class="product">
-    <div class="product-image">
-      <img
-    src="https://i.postimg.cc/vYBPnrDt/file-00000000c5a88210b59dea40100b4797.png"
-    alt="NIVAYA Black Essential Tee"
-    style="width:100%; height:400px; object-fit:contain; background:white;"
-  >
-    </div>
-    <h3>Tees</h3>
-  </div>
-
-  <!-- Hoodies -->
-  <div class="product">
-    <div class="product-image">
-      <img
-    src="https://i.postimg.cc/7HgFBMqr/1795854017302.jpg"
-    alt="NIVAYA Light Grey Hoodie"
-    style="width:100%; height:400px; object-fit:contain; background:white;"
-  >
-    </div>
-    <h3>Hoodie</h3>
-  </div>
-
-  <!-- Trousers -->
-  <div class="product">
-    <div class="product-image">
-      <img
-    src="https://i.postimg.cc/Vzp2mH6w/file-00000000ce888210890319d29f63ba2a.png"
-    alt="Light Grey Straight Baggy Joggers"
-    style="width:100%; height:400px; object-fit:contain; background:white;"
-  >
-    </div>
-    <h3>Trouser</h3>
-  </div>
-
+<main>
+<section class="page active" id="home">
+<div class="hero">
+<p class="eyebrow">THE NEW STANDARD</p>
+<h1>BEYOND THE<br><span>ORDINARY.</span></h1>
+<p>Minimal style. Maximum expression.</p>
+<button class="btn" data-go="shop">EXPLORE COLLECTION</button>
 </div>
-        
-
+<div class="intro">
+<p class="eyebrow">WELCOME TO NIVAYA</p>
+<h2>Style that speaks<br>without saying a word.</h2>
+<p>Discover timeless essentials made for everyday expression.</p>
+<button class="btn" data-go="about">OUR STORY</button>
 </div>
-      
 </section>
 
-  <section class="about" id="about">
-    <h2>THE NIVAYA STORY</h2>
-    <p>
-      Fashion is more than clothing.
-      It is an expression of identity,
-      confidence and individuality.
-    </p>
-  </section>
+<section class="page section" id="shop">
+<div class="heading">
+<p class="eyebrow">THE COLLECTION</p>
+<h1>SHOP ALL</h1>
+<p>Explore the NIVAYA essentials.</p>
+</div>
+<div class="products">
 
-  <footer id="contact">
-    <h2>NIVAYA</h2>
-    <p>BEYOND THE ORDINARY.</p>
-    <p>© 2026 NIVAYA. All Rights Reserved.</p>
-  </footer>
+<div class="card">
+<div class="photo">
+<img src="https://i.postimg.cc/vYBPnrDt/file-00000000c5a88210b59dea40100b4797.png" alt="Essential Tee">
+<span class="tag">NEW ARRIVAL</span>
+</div>
+<div class="info">
+<h3>Essential Tee</h3>
+<p class="price">NPR 1,300</p>
+<label>COLOUR</label>
+<select id="teeColor">
+<option>Brown</option><option>Grey</option><option>Black</option><option>Navy Blue</option><option>Forest Green</option>
+</select>
+<label>SIZE</label>
+<select id="teeSize"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+<button class="btn add" onclick="add('Essential Tee',1300,'teeColor','teeSize')">ADD TO CART</button>
+</div>
+</div>
 
-  <script src="script.js"></script>
+<div class="card">
+<div class="photo">
+<img src="https://i.postimg.cc/7HgFBMqr/1795854017302.jpg" alt="Classic Hoodie">
+<span class="tag">NEW ARRIVAL</span>
+</div>
+<div class="info">
+<h3>Classic Hoodie</h3>
+<p class="price">NPR 2,000</p>
+<label>COLOUR</label>
+<select id="hoodieColor"><option>Brown</option><option>Grey</option><option>Black</option></select>
+<label>SIZE</label>
+<select id="hoodieSize"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+<button class="btn add" onclick="add('Classic Hoodie',2000,'hoodieColor','hoodieSize')">ADD TO CART</button>
+</div>
+</div>
 
+<div class="card">
+<div class="photo">
+<img src="https://i.postimg.cc/Vzp2mH6w/file-00000000ce888210890319d29f63ba2a.png" alt="Essential Trousers">
+<span class="tag">NEW ARRIVAL</span>
+</div>
+<div class="info">
+<h3>Essential Trousers</h3>
+<p class="price">NPR 1,800</p>
+<label>COLOUR</label>
+<select id="trouserColor"><option>Brown</option><option>Grey</option><option>Black</option></select>
+<label>SIZE</label>
+<select id="trouserSize"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+<button class="btn add" onclick="add('Essential Trousers',1800,'trouserColor','trouserSize')">ADD TO CART</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="page section" id="new">
+<div class="heading">
+<p class="eyebrow">JUST DROPPED</p>
+<h1>NEW ARRIVALS</h1>
+<p>Discover the latest NIVAYA essentials.</p>
+</div>
+<div style="text-align:center"><button class="btn" data-go="shop">SHOP COLLECTION</button></div>
+</section>
+
+<section class="page about" id="about">
+<p class="eyebrow">WHO WE ARE</p>
+<h1>BEYOND THE ORDINARY.</h1>
+<p>NIVAYA is built around simplicity, confidence and timeless style. We believe clothing should feel effortless while making a statement.</p>
+<h2>Our Philosophy</h2>
+<p>Less noise. More identity. Everyday essentials with a distinctive feel.</p>
+</section>
+
+<section class="page section" id="cart">
+<div class="heading">
+<p class="eyebrow">YOUR SELECTION</p>
+<h1>YOUR CART</h1>
+</div>
+<div class="cart-wrap">
+<div id="items"><p class="empty">Your cart is currently empty.</p></div>
+<h2 class="total">Total: NPR <span id="total">0</span></h2>
+<div class="checkout">
+<label>YOUR NAME</label>
+<input id="customerName" placeholder="Enter your name">
+<label>YOUR ADDRESS</label>
+<textarea id="customerAddress" placeholder="Enter your address"></textarea>
+<button class="btn" onclick="order()">ORDER ON WHATSAPP</button>
+</div>
+</div>
+</section>
+
+<section class="page section" id="contact">
+<div class="heading">
+<p class="eyebrow">GET IN TOUCH</p>
+<h1>CONTACT US</h1>
+<p>We would love to hear from you.</p>
+</div>
+<div class="contact">
+<h3>WhatsApp</h3>
+<p><a href="https://wa.me/9779768926523" target="_blank">+977 9768926523</a></p>
+<p><a href="https://wa.me/9779768953737" target="_blank">+977 976-8953737</a></p>
+<h3>Email</h3>
+<p><a href="mailto:nivaya.clo@gmail.com">nivaya.clo@gmail.com</a></p>
+<h3>Follow NIVAYA</h3>
+<p><a href="https://www.instagram.com/nivaya.clo?lqvp=cTVoMGtnejMyemgx" target="_blank">Instagram</a></p>
+<p><a href="https://www.facebook.com/share/1GeiGbLLUh/" target="_blank">Facebook</a></p>
+<p><a href="https://www.tiktok.com/@nivaya.clo?_r=1&_t=ZS-9BnhFfBZSzc" target="_blank">TikTok</a></p>
+</div>
+</section>
+</main>
+
+<footer>
+<a class="logo" href="#" data-page="home">NIVAYA.</a>
+<p>BEYOND THE ORDINARY.</p>
+<p>© 2026 NIVAYA. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+let cart=[];
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+document.querySelectorAll('[data-page]').forEach(a=>{
+ a.addEventListener('click',e=>{
+  e.preventDefault();
+  showPage(a.dataset.page);
+ });
+});
+
+document.querySelectorAll('[data-go]').forEach(b=>{
+ b.addEventListener('click',()=>showPage(b.dataset.go));
+});
+
+function add(name,price,colorId,sizeId){
+ cart.push({
+  name,price,
+  color:document.getElementById(colorId).value,
+  size:document.getElementById(sizeId).value
+ });
+ updateCart();
+ alert(name+' added to cart!');
+}
+
+function updateCart(){
+ let total=0;
+ document.getElementById('count').textContent=cart.length;
+ const items=document.getElementById('items');
+
+ if(cart.length===0){
+  items.innerHTML='<p class="empty">Your cart is currently empty.</p>';
+ }else{
+  items.innerHTML=cart.map((item,i)=>{
+   total+=item.price;
+   return `<div class="cart-item">
+    <div><strong>${item.name}</strong>
+    <p>Colour: ${item.color} | Size: ${item.size}</p>
+    <p>NPR ${item.price.toLocaleString()}</p></div>
+    <button class="remove" onclick="removeItem(${i})">REMOVE</button>
+   </div>`;
+  }).join('');
+ }
+ document.getElementById('total').textContent=total.toLocaleString();
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ updateCart();
+}
+
+function order(){
+ if(cart.length===0){alert('Your cart is empty!');return;}
+
+ const name=document.getElementById('customerName').value.trim();
+ const address=document.getElementById('customerAddress').value.trim();
+
+ if(!name||!address){alert('Please enter your name and address.');return;}
+
+ let total=0;
+ let message='Hello NIVAYA! I want to place an order.\n\n';
+ message+='Name: '+name+'\nAddress: '+address+'\n\nORDER DETAILS:\n';
+
+ cart.forEach((item,i)=>{
+  total+=item.price;
+  message+=(i+1)+'. '+item.name+' | '+item.color+' | Size '+item.size+' | NPR '+item.price+'\n';
+ });
+
+ message+='\nTotal: NPR '+total;
+ window.open('https://wa.me/9779768926523?text='+encodeURIComponent(message),'_blank');
+}
+</script>
 </body>
 </html>
